@@ -1,0 +1,47 @@
+/* Módulo 1 — Crescimento exponencial */
+
+.cr-par { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; align-items: start; }
+.cr-par > .cartao + .cartao { margin-top: 0; }
+@media (max-width: 640px) { .cr-par { grid-template-columns: 1fr; } }
+
+.cr-lado { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 1100px) { .cr-lado { grid-template-columns: 1fr; } }
+.cr-lado h3 { margin: 0 0 6px; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+.cr-lado h3 .pastilha { font-size: 0.8rem; padding: 1px 8px; border-radius: 99px; color: white; }
+
+.cr-petri { display: block; width: 100%; max-width: 300px; margin: 0 auto; }
+.cr-petri .prato { fill: color-mix(in srgb, var(--verde) 5%, var(--plot-bg)); stroke: var(--border); stroke-width: 0.6; }
+.cr-petri .celula { fill: var(--verde); }
+.cr-petri .nova {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cr-nasce 0.55s ease-out both;
+}
+@keyframes cr-nasce {
+  from { transform: translate(var(--dx), var(--dy)); opacity: 0.35; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .cr-petri .nova { animation: none; } }
+.cr-escala { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+
+.cr-tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+.cr-tabela th, .cr-tabela td { padding: 5px 6px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.cr-tabela th { color: var(--muted); font-weight: 600; font-size: 0.82rem; }
+.cr-tabela th:first-child, .cr-tabela td:first-child { text-align: left; }
+.cr-tabela tr.atual td { background: color-mix(in srgb, var(--laranja) 12%, transparent); font-weight: 700; }
+.cr-tabela td.cte { color: var(--verde); font-weight: 700; }
+.cr-tabela td.mult { color: var(--azul); font-weight: 700; }
+.cr-tabela td.soma { color: var(--roxo); font-weight: 700; }
+.cr-rolar { overflow-x: auto; }
+
+.cr-campo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.cr-campo input {
+  width: 9ch; min-height: 44px; padding: 6px 10px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--card); color: var(--fg); font: inherit; font-weight: 700;
+}
+.cr-campo input:focus { outline: none; border-color: var(--azul); }
+
+.cr-numero { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--azul); }
+.cr-nota { color: var(--muted); font-size: 0.88rem; margin: 6px 0 0; }
+.cr-check { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.cr-check input { width: 20px; height: 20px; accent-color: var(--roxo); }

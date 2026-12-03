@@ -1,0 +1,29 @@
+/* Módulo 3 — Modelação */
+
+.md-contexto { margin: 0 0 14px; padding: 12px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--azul); }
+.md-contexto p { margin: 0; }
+
+.md-campo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.md-campo input {
+  width: 10ch; min-height: 44px; padding: 6px 10px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--card); color: var(--fg); font: inherit; font-weight: 700;
+}
+.md-campo input:focus { outline: none; border-color: var(--laranja); }
+
+.md-solucao { text-align: center; font-size: 1.05rem; }
+.md-solucao strong { color: var(--rosa); font-variant-numeric: tabular-nums; }
+.md-nota { color: var(--muted); font-size: 0.86rem; margin-top: 6px; }
+
+.md-escolha { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.md-escolha button { min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); font-weight: 600; }
+.md-escolha button[aria-pressed='true'] { border-color: var(--azul); background: color-mix(in srgb, var(--azul) 12%, var(--card)); color: var(--azul); }
+
+.md-tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+.md-tabela th, .md-tabela td { padding: 6px 6px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.md-tabela th { color: var(--muted); font-weight: 600; font-size: 0.82rem; }
+.md-tabela th:first-child, .md-tabela td:first-child { text-align: left; }
+.md-tabela tr.atual td { background: color-mix(in srgb, var(--azul) 10%, transparent); font-weight: 700; }
+.md-rolar { overflow-x: auto; }
+
+.md-check { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.md-check input { width: 20px; height: 20px; accent-color: var(--roxo); }
