@@ -1,0 +1,35 @@
+/* módulo 6 — escalas logarítmicas */
+.esc-interruptor { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); }
+.esc-interruptor button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: 9px; background: transparent; font-weight: 600; color: var(--muted); }
+.esc-interruptor button[aria-checked='true'] { background: var(--azul); color: white; }
+.esc-regua { width: 100%; user-select: none; -webkit-user-select: none; }
+.esc-regua svg { display: block; overflow: visible; }
+.esc-rotulo { font-size: 12.5px; font-weight: 600; }
+.esc-marca { font-size: 12px; fill: var(--fg); font-variant-numeric: tabular-nums; }
+.esc-sub { font-size: 11px; fill: var(--muted); }
+.esc-titulo-eixo { font-size: 11px; fill: var(--muted); font-style: italic; }
+html.projetor .esc-rotulo { font-size: 14px; }
+html.projetor .esc-marca { font-size: 14px; }
+.esc-item.clicavel { cursor: pointer; outline: none; }
+.esc-item.clicavel:hover rect, .esc-item.clicavel:focus-visible rect { stroke-width: 2.5; }
+.esc-nota { font-size: 0.88rem; color: var(--muted); margin: 8px 0 0; }
+.esc-formula { padding: 4px 12px; border-radius: 10px; background: color-mix(in srgb, var(--azul) 6%, var(--card)); overflow-x: auto; }
+.esc-grande { font-size: 1.1rem; margin: 10px 0; }
+.esc-muted { color: var(--muted); font-size: 0.85rem; }
+.esc-sons td { vertical-align: middle; }
+.esc-sons td:first-child { width: auto; color: var(--fg); }
+.esc-ab { white-space: nowrap; text-align: right; }
+.esc-ab button { width: 40px; height: 40px; margin-left: 4px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); font-weight: 700; }
+.esc-ab button:first-child[aria-pressed='true'] { background: var(--laranja); border-color: var(--laranja); color: #1b1300; }
+.esc-ab button:last-child[aria-pressed='true'] { background: var(--roxo); border-color: var(--roxo); color: white; }
+.esc-campo { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-weight: 600; }
+.esc-campo input { width: 9ch; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); color: var(--fg); font: inherit; font-variant-numeric: tabular-nums; }
+.esc-campo input:focus { outline: none; border-color: var(--azul); }
+.esc-tabela { display: block; border-radius: 10px; border: 1px solid var(--border); }
+.esc-tab-num { font-size: 15px; font-variant-numeric: tabular-nums; font-family: ui-sans-serif, system-ui, sans-serif; }
+.esc-tab-cab { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-family: ui-sans-serif, system-ui, sans-serif; }
+.esc-optotipo { font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 700; letter-spacing: 0; }
+.esc-previa { display: grid; place-items: center; min-height: 120px; margin-top: 12px; border-radius: 12px; border: 1px solid var(--border); background: white; color: #111; overflow: hidden; }
+.esc-previa span { font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 700; letter-spacing: 1em; padding-left: 1em; line-height: 1; }
+.esc-baixo { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; align-items: start; }
+.esc-baixo > .cartao + .cartao { margin-top: 0; }
