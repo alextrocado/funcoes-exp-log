@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { fmt, fmtTex } from '../../math/format'
+import { fmt, fmtTex, relTex } from '../../math/format'
 import { raizes } from '../../math/numeric'
 import { Plot } from '../../plot/Plot'
 import { Curva, Ponto, RetaH, Rotulo, Segmento } from '../../plot/primitives'
@@ -35,7 +35,8 @@ export function TesteReta() {
     const lhs = `f(x) = ${fmtTex(k)}`
     if (sol === 'todas') return `${lhs}\\ \\text{é verdadeira para todo o } x \\in D_f`
     if (sol.length === 0) return `${lhs}\\ \\text{é impossível}`
-    return `${lhs} \\Leftrightarrow ${sol.map(x => `x = ${fmtTex(x)}`).join(' \\lor ')}`
+    if (sol.every(x => relTex(x) === '=')) return `${lhs} \\Leftrightarrow ${sol.map(x => `x = ${fmtTex(x)}`).join(' \\lor ')}`
+    return `${lhs}\\ \\text{tem por soluções}\\ ${sol.map(x => `x ${relTex(x)} ${fmtTex(x)}`).join(' \\lor ')}`
   })()
 
   const grafico = (
@@ -90,7 +91,7 @@ export function TesteReta() {
         </div>
         {n >= 2 && n !== Infinity && (
           <p className="secundario">
-            Há objetos diferentes com a mesma imagem: <Tex>{`f(${fmtTex(sol === 'todas' ? 0 : sol[0])}) = f(${fmtTex(sol === 'todas' ? 1 : sol[1])}) = ${fmtTex(k)}`}</Tex>.
+            Há objetos diferentes com a mesma imagem: <Tex>{`f(${fmtTex(sol === 'todas' ? 0 : sol[0])}) ${relTex(sol === 'todas' ? 0 : sol[0], sol === 'todas' ? 1 : sol[1], k)} f(${fmtTex(sol === 'todas' ? 1 : sol[1])}) ${relTex(sol === 'todas' ? 0 : sol[0], sol === 'todas' ? 1 : sol[1], k)} ${fmtTex(k)}`}</Tex>.
           </p>
         )}
         {n === Infinity && <p className="secundario">A função é constante: todos os objetos têm a mesma imagem.</p>}

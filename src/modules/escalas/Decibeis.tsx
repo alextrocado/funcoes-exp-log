@@ -175,7 +175,7 @@ function DesafioDB() {
       verificar={() => {
         const v = lerNumero(txt)
         if (v === null) return { ok: false, dica: 'Escreve um número de decibéis.' }
-        if (Math.abs(v - certo) < 0.5) return { ok: true, dica: `${NOMES_FATOR[q.k]} = 10^${q.k}, logo o nível sobe ${10 * q.k} dB: ${q.L} + ${10 * q.k} = ${certo} dB.` }
+        if (Math.abs(v - certo) < 0.5) return { ok: true, dica: `${NOMES_FATOR[q.k]} = ${potencia10(q.k)}, logo o nível sobe ${10 * q.k} dB: ${q.L} + ${10 * q.k} = ${certo} dB.` }
         if (Math.abs(v - q.L * Math.pow(10, q.k)) < 0.5) return { ok: false, dica: 'Os decibéis não se multiplicam: é a intensidade que fica multiplicada.' }
         return { ok: false, dica: 'Lembra-te: cada fator 10 na intensidade soma 10 dB ao nível.' }
       }}

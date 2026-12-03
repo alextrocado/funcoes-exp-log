@@ -382,7 +382,7 @@ export default function DerivadaLn() {
             verificar={() => {
               const v = lerNumero(resp)
               if (Number.isNaN(v)) return { ok: false, dica: 'Escreve um número (por exemplo 0,5 ou 1/2).' }
-              if (Math.abs(v - 1 / x0) < 0.006) return { ok: true, dica: `(ln x)′ = 1/x, logo o declive é 1/${fmt(x0)} = ${fmt(1 / x0, 3)}. Confirma no gráfico com x = ${fmt(x0)}.` }
+              if (Math.abs(v - 1 / x0) < 0.006) return { ok: true, dica: `(ln x)′ = 1/x, logo o declive é 1/${fmt(x0)} = ${fmt(1 / x0, 3)}.${x0 <= X_MAX ? ` Confirma no gráfico com x = ${fmt(x0)}.` : ''}` }
               if (Math.abs(v - x0) < 0.006) return { ok: false, dica: 'Esse é o declive m′ da tangente ao gráfico de eˣ no ponto simétrico. Em P o declive é o inverso.' }
               return { ok: false, dica: 'Lembra-te da conclusão do passo 6.' }
             }}

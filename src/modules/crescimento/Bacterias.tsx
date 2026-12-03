@@ -84,6 +84,7 @@ export default function Bacterias() {
   const linhas: number[] = []
   for (let h = Math.max(0, hAtual - 7); h <= hAtual; h++) linhas.push(h)
   const fator = Math.pow(2, 1 / T)
+  const expoenteInteiro = Number.isInteger(1 / T)
 
   const grafico = (
     <>
@@ -129,7 +130,7 @@ export default function Bacterias() {
             </table>
           </div>
           <p className="cr-nota">
-            De hora a hora, multiplica-se sempre por <Tex>{`2^{1/${fmtTex(T)}}\\approx ${fmtTex(fator, 3)}`}</Tex>.
+            De hora a hora, multiplica-se sempre por <Tex>{expoenteInteiro ? `2^{${fmtTex(1 / T, 0)}} = ${fmtTex(fator, 0)}` : `2^{1/${fmtTex(T)}}\\approx ${fmtTex(fator, 3)}`}</Tex>.
           </p>
         </Cartao>
       </div>

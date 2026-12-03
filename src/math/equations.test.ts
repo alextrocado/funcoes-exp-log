@@ -47,3 +47,15 @@ describe('gerarEquacao', () => {
     }
   });
 });
+
+describe('gerarEquacao: passos', () => {
+  for (const tipo of tipos) {
+    it(`${tipo}: sem passos consecutivos repetidos (500 seeds)`, () => {
+      for (let seed = 1; seed <= 500; seed++) {
+        const { passos } = gerarEquacao(tipo, seed);
+        for (let i = 1; i < passos.length; i++) expect(passos[i]).not.toBe(passos[i - 1]);
+        expect(new Set(passos).size).toBe(passos.length);
+      }
+    });
+  }
+});

@@ -135,7 +135,7 @@ export default function Cafe() {
           const t1 = tempoCafe(d.Ta, d.T0, d.k, d.alto)!
           const t2 = tempoCafe(d.Ta, d.T0, d.k, d.baixo)!
           if (Math.abs(v - d.resposta) <= 0.3)
-            return { ok: true, dica: `Chega a ${d.alto} °C em t ≈ ${fmt(t1, 1)} min e a ${d.baixo} °C em t ≈ ${fmt(t2, 1)} min: ${fmt(t2, 1)} − ${fmt(t1, 1)} ≈ ${fmt(d.resposta, 1)} min.` }
+            return { ok: true, dica: `Chega a ${d.alto} °C em t ≈ ${fmt(t1, 1)} min e a ${d.baixo} °C em t ≈ ${fmt(t2, 1)} min: ${fmt(t2, 1)} − ${fmt(t1, 1)} = ${fmt(Math.round(t2 * 10) / 10 - Math.round(t1 * 10) / 10, 1)} min.` }
           return { ok: false, dica: `Põe os valores do enunciado nos controlos. Resolve graficamente T(t) = ${d.alto} e T(t) = ${d.baixo} e subtrai os dois tempos.` }
         }}
       >

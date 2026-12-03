@@ -147,7 +147,7 @@ export default function JuroE() {
           <Explora
             perguntas={[
               {
-                pergunta: <p>Aumenta n (arrasta o ponto laranja, usa o slider ou escolhe uma linha da tabela). O que acontece a C(n)?</p>,
+                pergunta: <p>Aumenta n (arrasta o ponto laranja, usa o cursor ou escolhe uma linha da tabela). O que acontece a C(n)?</p>,
                 opcoes: [<>Cresce sem limite: com capitalizações suficientes, ficava-se rico.</>, <>Cresce, mas aproxima-se de um valor entre 2 e 3.</>, <>Diminui.</>],
                 correta: 1,
                 conclusao: (

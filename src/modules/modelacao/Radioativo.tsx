@@ -13,7 +13,7 @@ type Isotopo = { id: string; nome: string; tex: string; M: number; unidade: stri
 
 const ISOTOPOS: Isotopo[] = [
   { id: 'c14', nome: 'Carbono-14', tex: '^{14}\\text{C}', M: 5730, unidade: 'anos', uso: 'datação de restos orgânicos (ossos, madeira, tecidos)' },
-  { id: 'cs137', nome: 'Césio-137', tex: '^{137}\\text{Cs}', M: 30.17, unidade: 'anos', uso: 'contaminação após acidentes nucleares' },
+  { id: 'cs137', nome: 'Césio-137', tex: '^{137}\\text{Cs}', M: 30.2, unidade: 'anos', uso: 'contaminação após acidentes nucleares' },
   { id: 'i131', nome: 'Iodo-131', tex: '^{131}\\text{I}', M: 8.02, unidade: 'dias', uso: 'medicina nuclear (tiroide)' },
   { id: 'rn222', nome: 'Rádon-222', tex: '^{222}\\text{Rn}', M: 3.82, unidade: 'dias', uso: 'gás natural do solo granítico' },
 ]

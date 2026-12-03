@@ -214,7 +214,7 @@ export default function ProcuraE() {
               {
                 pergunta: (
                   <p>
-                    Usa o slider e os botões de ajuste fino para pôr <Tex>{'k=1'}</Tex> (distância máxima quase nula). Que base encontras?
+                    Usa o cursor e os botões de ajuste fino para pôr <Tex>{'k=1'}</Tex> (distância máxima quase nula). Que base encontras?
                   </p>
                 ),
                 opcoes: [<Tex>{'a\\approx2{,}500'}</Tex>, <Tex>{'a\\approx2{,}718'}</Tex>, <Tex>{'a\\approx2{,}828'}</Tex>, <Tex>{'a\\approx2{,}999'}</Tex>],
@@ -256,7 +256,7 @@ export default function ProcuraE() {
             verificar={() => {
               const v = lerNumero(resp)
               if (Number.isNaN(v)) return { ok: false, dica: 'Escreve um número (por exemplo 2,5 ou 5/2).' }
-              if (Math.abs(v - kAlvo) < 0.01) return { ok: true, dica: `Para a base e, o declive da tangente é a ordenada do ponto: e^(ln ${kAlvo}) = ${kAlvo}.` }
+              if (Math.abs(v - kAlvo) < 0.01) return { ok: true, dica: <>Para a base e, o declive da tangente é a ordenada do ponto: <Tex>{`e^{\\ln ${kAlvo}} = ${kAlvo}`}</Tex>.</> }
               return { ok: false, dica: `Para y = eˣ, o declive da tangente é igual à ordenada do ponto. Quanto vale e elevado a ln ${kAlvo}?` }
             }}
           >

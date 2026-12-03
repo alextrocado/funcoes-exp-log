@@ -75,7 +75,7 @@ function expBase(r: () => number): Equacao {
         `${esq}=${dirExp}`,
         `${lin(dif, 0)}=${k * q - p}`,
         `x=${s}`,
-      ],
+      ].filter((v, i, arr) => arr.indexOf(v) === i),
       solucoes: [s],
       rejeitadas: [],
       f: x => Math.pow(a, m * x + p),

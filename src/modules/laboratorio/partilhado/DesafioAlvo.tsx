@@ -82,7 +82,7 @@ export function DesafioAlvo({ tipo, view }: { tipo: TipoFamilia; view: Janela })
             largo
             rotulo="Modo do desafio"
             itens={[
-              { id: 'sliders', texto: 'Ajustar os sliders' },
+              { id: 'sliders', texto: 'Ajustar os cursores' },
               { id: 'expressao', texto: 'Escrever a expressão' },
             ]}
             valor={modo}

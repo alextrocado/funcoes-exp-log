@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { fmt, fmtTex } from '../../math/format'
+import { fmt, fmtTex, relTex } from '../../math/format'
 import { Plot } from '../../plot/Plot'
 import { Curva, Ponto, PontoArrastavel, RetaV, Segmento } from '../../plot/primitives'
 import { Cartao, Duas, Legenda, Propriedades } from '../../ui/Cartao'
@@ -77,13 +77,13 @@ export function Reflexao() {
             <Segmento x1={a} y1={b} x2={b} y2={a} cor="var(--muted)" tracejado espessura={1.5} />
             {Math.abs(a - b) > 0.3 && <AnguloReto x={m} y={m} />}
             <Ponto x={m} y={m} r={3.5} cor="var(--muted)" />
-            <Ponto x={b} y={a} cor="var(--roxo)" r={6.5} rotulo={`P'${parTex(b, a)}`} rdx={10} rdy={14} />
+            <Ponto x={b} y={a} cor="var(--roxo)" r={6.5} rotulo={`P'${relTex(a, b) === '=' ? '' : '\\approx'}${parTex(b, a)}`} rdx={10} rdy={14} />
           </>
         )}
         <PontoArrastavel
           x={a}
           y={okP ? b : 0}
-          rotulo={okP ? `P${parTex(a, b)}` : undefined}
+          rotulo={okP ? `P${relTex(a, b) === '=' ? '' : '\\approx'}${parTex(a, b)}` : undefined}
           ariaLabel="Ponto P sobre o gráfico de f"
           restringir={x => {
             const nx = abcissaValida(fn, x)
@@ -119,11 +119,25 @@ export function Reflexao() {
         </div>
         {okP && (
           <div className="inv-eq" style={{ marginTop: 12 }}>
-            <Tex>{`f(${fmtTex(a)}) = ${fmtTex(b)}`}</Tex>
-            {fn.invertivel && (
+            {relTex(a, b) === '=' ? (
               <>
-                {' '}
-                <Tex>{'\\Leftrightarrow'}</Tex> <Tex>{`f^{-1}(${fmtTex(b)}) = ${fmtTex(a)}`}</Tex>
+                <Tex>{`f(${fmtTex(a)}) = ${fmtTex(b)}`}</Tex>
+                {fn.invertivel && (
+                  <>
+                    {' '}
+                    <Tex>{'\\Leftrightarrow'}</Tex> <Tex>{`f^{-1}(${fmtTex(b)}) = ${fmtTex(a)}`}</Tex>
+                  </>
+                )}
+              </>
+            ) : (
+              <>
+                <Tex>{`f(${fmtTex(a)}) \\approx ${fmtTex(b)}`}</Tex>
+                {fn.invertivel && (
+                  <>
+                    {'; '}
+                    <Tex>{`f^{-1}(${fmtTex(b)}) \\approx ${fmtTex(a)}`}</Tex>
+                  </>
+                )}
               </>
             )}
           </div>

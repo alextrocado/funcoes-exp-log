@@ -194,8 +194,8 @@ function DesafioAcuidade() {
           return { ok: false, dica: 'logMAR = −log(decimal). Usa a calculadora ou procura a linha na tabela.' }
         }
         const certo = decimalDeLogMAR(q.m)
-        if (Math.abs(v - certo) < 0.015) return { ok: true, dica: `10^(−${fmt(q.m, 1)}) ≈ ${fmt(certo, 3)}; na tabela aparece ${fmt(decimalTabela(q.m), 3)}.` }
-        return { ok: false, dica: 'decimal = 10^(−logMAR). Usa a calculadora ou procura a linha na tabela.' }
+        if (Math.abs(v - certo) < 0.015) return { ok: true, dica: <><Tex>{`10^{-${fmtTex(q.m, 1)}} \\approx ${fmtTex(certo, 3)}`}</Tex>; na tabela aparece {fmt(decimalTabela(q.m), 3)}.</> }
+        return { ok: false, dica: <><Tex>{'\\text{decimal} = 10^{-\\text{logMAR}}'}</Tex>. Usa a calculadora ou procura a linha na tabela.</> }
       }}
     >
       {q.tipo === 'paraLogMAR' ? (

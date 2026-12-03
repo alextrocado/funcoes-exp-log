@@ -56,3 +56,13 @@ export function fmtIntervalo(lo: number, hi: number, loAberto: boolean, hiAberto
   const fechaAberto = hiAberto || !Number.isFinite(hi);
   return `${abreAberto ? ']' : '['}${a}${sep}${b}${fechaAberto ? '[' : ']'}`;
 }
+
+/** Verdadeiro se `fmt(x, casas)` representa x exatamente (sem arredondamento). */
+export function exatoEm(x: number, casas = 2): boolean {
+  return Number.isFinite(x) && Math.abs(Number(x.toFixed(casas)) - x) < 1e-12;
+}
+
+/** Relação para KaTeX: "=" se todos os valores são exatos, "\\approx" caso contrário. */
+export function relTex(...xs: number[]): string {
+  return xs.every(x => exatoEm(x)) ? '=' : '\\approx';
+}
