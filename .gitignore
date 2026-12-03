@@ -4,3 +4,4 @@ dist
 manual/
 .DS_Store
 .vercel
+*.tsbuildinfo

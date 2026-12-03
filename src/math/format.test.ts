@@ -44,3 +44,9 @@ describe('fmtIntervalo', () => {
     expect(fmtIntervalo(0, Infinity, false, false)).toBe('[0, +∞[');
   });
 });
+
+describe('fmt valores pequenos', () => {
+  it('notação científica para concentrações muito pequenas', () => {
+    expect(fmt(1e-14)).toBe('1 × 10⁻¹⁴')
+  })
+})

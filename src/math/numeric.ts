@@ -7,7 +7,7 @@ export function bissecao(f: Fn, lo: number, hi: number, tol = 1e-10): number | n
   if (!Number.isFinite(flo) || !Number.isFinite(fhi)) return null;
   if (flo === 0) return lo;
   if (fhi === 0) return hi;
-  if (flo * fhi > 0) return null;
+  if (Math.sign(flo) === Math.sign(fhi)) return null;
   let a = lo;
   let b = hi;
   for (let i = 0; i < 200 && b - a > tol; i++) {
@@ -15,7 +15,7 @@ export function bissecao(f: Fn, lo: number, hi: number, tol = 1e-10): number | n
     const fm = f(m);
     if (!Number.isFinite(fm)) return null;
     if (fm === 0) return m;
-    if (flo * fm < 0) b = m;
+    if (Math.sign(flo) !== Math.sign(fm)) b = m;
     else {
       a = m;
       flo = fm;
@@ -45,8 +45,8 @@ export function raizes(f: Fn, lo: number, hi: number, n = 800): number[] {
     if (!Number.isFinite(y0) || !Number.isFinite(y1) || y1 === 0) continue;
     if (y0 * y1 < 0) {
       const r = bissecao(f, xs[i], xs[i + 1]);
-      // num salto de assíntota |f| não é pequeno no "zero" encontrado
-      if (r !== null && Math.abs(f(r)) < 1e-6) res.push(r);
+      // num salto de assíntota |f| no "zero" encontrado é maior do que nos extremos
+      if (r !== null && Math.abs(f(r)) <= 1e-6 * Math.max(1, Math.min(Math.abs(y0), Math.abs(y1)))) res.push(r);
     }
   }
   return res;

@@ -32,3 +32,12 @@ describe('numeric', () => {
     expect(derivadaNum(Math.exp, 1)).toBeCloseTo(Math.E, 6);
   });
 });
+
+describe('raizes em grande escala', () => {
+  it('encontra zeros de funções com valores muito grandes', () => {
+    const r = raizes(t => 1e9 * 2 ** t - 5e9, 0, 5)
+    expect(r).toHaveLength(1)
+    expect(r[0]).toBeCloseTo(Math.log2(5), 6)
+    expect(raizes(t => 1e6 * (t - 1), 0, 3)[0]).toBeCloseTo(1, 6)
+  })
+})
