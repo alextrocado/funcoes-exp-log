@@ -1,0 +1,50 @@
+import { describe, it, expect } from 'vitest'
+import { aproxTex, baseTex, fracTex, intervaloTex, lerNumero, logTex, pontoTex, texExp, texLog } from './texto'
+
+describe('texto TeX', () => {
+  it('frações', () => {
+    expect(fracTex(2)).toBe('2')
+    expect(fracTex(-1.5)).toBe('-\\frac{3}{2}')
+    expect(fracTex(1 / 3)).toBe('\\frac{1}{3}')
+    expect(fracTex(0)).toBe('0')
+    expect(fracTex(Math.PI)).toBe('3{,}142')
+  })
+  it('bases', () => {
+    expect(baseTex(2)).toBe('2')
+    expect(baseTex(Math.E)).toBe('e')
+    expect(baseTex(0.5)).toBe('\\left(\\frac{1}{2}\\right)')
+    expect(baseTex(2.75)).toBe('\\left(2{,}75\\right)')
+    expect(baseTex(0.30000000000000004)).toBe('\\left(0{,}3\\right)')
+    expect(logTex(Math.E)).toBe('\\ln')
+    expect(logTex(10)).toBe('\\log')
+    expect(logTex(3)).toBe('\\log_{3}')
+    expect(logTex(0.5)).toBe('\\log_{\\frac{1}{2}}')
+  })
+  it('expressões da família', () => {
+    expect(texExp({ a: 2, b: 1, c: 0, d: 0 })).toBe('2^{x}')
+    expect(texExp({ a: 3, b: -2, c: -1, d: 4 })).toBe('-2\\cdot 3^{x+1}+4')
+    expect(texExp({ a: 0.5, b: -1, c: 1.5, d: -0.5 })).toBe('-\\left(\\frac{1}{2}\\right)^{x-1{,}5}-0{,}5')
+    expect(texLog({ a: Math.E, b: 1, c: 0, d: 0 })).toBe('\\ln x')
+    expect(texLog({ a: 2, b: 2, c: 1, d: -3 })).toBe('2\\,\\log_{2}(x-1)-3')
+  })
+  it('intervalos e pontos com vírgula decimal', () => {
+    expect(intervaloTex(2, Infinity)).toBe('\\left]2,\\ +\\infty\\right[')
+    expect(intervaloTex(-Infinity, 1.5)).toBe('\\left]-\\infty;\\ 1{,}5\\right[')
+    expect(pontoTex(0, 3)).toBe('\\left(0,\\ 3\\right)')
+    expect(pontoTex(0, 1.25)).toBe('\\left(0;\\ 1{,}25\\right)')
+    expect(aproxTex(1.25)).toBe('=1{,}25')
+    expect(aproxTex(Math.log(3))).toBe('\\approx 1{,}1')
+  })
+  it('lê números escritos pelo aluno', () => {
+    expect(lerNumero('2,5')).toBe(2.5)
+    expect(lerNumero('−3')).toBe(-3)
+    expect(lerNumero(' 1/2 ')).toBe(0.5)
+    expect(lerNumero('-3/4')).toBe(-0.75)
+    expect(lerNumero('e')).toBe(Math.E)
+    expect(lerNumero('-e')).toBe(-Math.E)
+    expect(lerNumero('')).toBeNull()
+    expect(lerNumero('abc')).toBeNull()
+    expect(lerNumero('1/0')).toBeNull()
+    expect(lerNumero('2,')).toBe(2)
+  })
+})

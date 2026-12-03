@@ -1,0 +1,80 @@
+/* Laboratórios de famílias (módulos 2 e 5) */
+
+/* grelha: gráfico | controlos, e "extra" por baixo do gráfico; no telemóvel: gráfico, controlos, extra */
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'graf ctrl' 'extra ctrl';
+  gap: 16px;
+  align-items: start;
+}
+.lab > .lab-graf { grid-area: graf; }
+.lab > .lab-ctrl { grid-area: ctrl; }
+.lab > .lab-extra { grid-area: extra; }
+.lab > div > * + * { margin-top: 14px; }
+@media (max-width: 900px) {
+  .lab { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: 'graf' 'ctrl' 'extra'; }
+}
+
+/* expressão grande, ao vivo */
+.lab-expr {
+  padding: 12px 14px; border-radius: 12px; text-align: center;
+  background: color-mix(in srgb, var(--azul) 7%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--azul) 18%, var(--border));
+  font-size: 1.3rem; overflow-x: auto; overflow-y: hidden;
+}
+.lab-expr .katex { color: var(--azul); }
+
+/* grupo de botões (bases rápidas, sub-separadores) */
+.segmentado { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
+.segmentado button { border: 0; background: transparent; min-height: 40px; min-width: 44px; padding: 6px 12px; border-radius: 9px; font-weight: 600; color: var(--muted); }
+.segmentado button[aria-pressed='true'] { background: var(--card); color: var(--azul); box-shadow: 0 1px 3px rgba(20, 26, 46, 0.15); }
+.segmentado.largo { display: flex; width: 100%; }
+.segmentado.largo button { flex: 1; }
+.bases-rapidas { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: -6px 0 8px; font-size: 0.85rem; color: var(--muted); }
+
+/* propriedades */
+.props .nota { display: block; color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+.props td:last-child { overflow-x: auto; }
+.props .katex { font-size: 1.02em; }
+
+/* construção passo a passo */
+.passos-lista { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.passos-lista li { display: grid; grid-template-columns: 30px 1fr; gap: 2px 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); opacity: 0.55; }
+.passos-lista li.feito { opacity: 0.85; }
+.passos-lista li.atual { opacity: 1; border-color: var(--laranja); background: color-mix(in srgb, var(--laranja) 8%, var(--card)); }
+.passos-lista li.nao-aplica { border-style: dashed; }
+.passos-lista .num { grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; background: var(--bg); border: 1px solid var(--border); }
+.passos-lista li.atual .num { background: var(--laranja); border-color: var(--laranja); color: #1b1300; }
+.passos-lista .tit { font-weight: 700; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.passos-lista .txt { font-size: 0.9rem; color: var(--muted); }
+
+/* desafio "acerta no gráfico" — modo expressão */
+.formula-entrada { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 1.15rem; margin: 10px 0; font-family: 'Times New Roman', serif; }
+.formula-entrada input { width: 3.6em; min-height: 40px; padding: 4px 6px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--card); color: var(--fg); font: inherit; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 1rem; text-align: center; }
+.formula-entrada input:focus { outline: none; border-color: var(--azul); }
+.formula-entrada .exp-sup { display: inline-flex; align-items: center; gap: 4px; transform: translateY(-0.55em); font-size: 0.9em; }
+.formula-entrada .log-sub { display: inline-flex; align-items: center; transform: translateY(0.45em); font-size: 0.9em; }
+.placar { font-size: 0.9rem; color: var(--muted); }
+
+/* entradas de resposta simples */
+.resposta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.resposta input { width: 8em; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); color: var(--fg); font: inherit; }
+.resposta input:focus { outline: none; border-color: var(--azul); }
+
+/* tabelas pequenas de valores */
+.tabela-valores { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.tabela-valores th, .tabela-valores td { padding: 6px 6px; border-bottom: 1px solid var(--border); text-align: center; }
+.tabela-valores th { color: var(--muted); font-weight: 600; }
+.tabela-valores tr.clicavel { cursor: pointer; }
+.tabela-valores tr.clicavel:hover td { background: color-mix(in srgb, var(--laranja) 8%, transparent); }
+.tabela-valores tr.ativa td { background: color-mix(in srgb, var(--laranja) 14%, transparent); font-weight: 700; }
+
+.ok-verde { color: var(--verde); font-weight: 700; }
+.passos-resolucao { margin: 8px 0 0; padding-left: 0; list-style: none; counter-reset: passo; }
+.passos-resolucao li { counter-increment: passo; display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed var(--border); overflow-x: auto; }
+.passos-resolucao li::before { content: counter(passo) '.'; color: var(--muted); font-weight: 700; min-width: 1.6em; }
+.interruptor { display: flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+.interruptor input { width: 20px; height: 20px; accent-color: var(--azul); }
+.passos-lista.inativo li { opacity: 1; }
