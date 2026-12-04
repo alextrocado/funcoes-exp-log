@@ -114,7 +114,7 @@ export default function LinearExp() {
         <Slider rotulo="k \text{ (soma)}" valor={k} min={-20} max={50} passo={1} onChange={setK} />
         <Slider rotulo="E(0)" valor={E0} min={1} max={50} passo={1} onChange={setE0} />
         <Slider rotulo="a \text{ (fator)}" valor={a} min={0.1} max={3} passo={0.1} evitar={[1]} onChange={setA} />
-        <Slider rotulo="\text{número de passos}" valor={N} min={3} max={12} passo={1} onChange={setN} />
+        <Slider rotulo="\text{número de passos}" valor={N} min={3} max={20} passo={1} onChange={setN} />
         {a < 1 && <p className="cr-nota">Com 0 &lt; a &lt; 1, a sequência exponencial é decrescente.</p>}
       </Cartao>
       <Explora
